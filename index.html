@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111719">
+  <meta name="description" content="A quiet, offline-first life and study workspace.">
+  <title>Stillpoint — Antonios' life OS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111719'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%238fb4a6' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Stillpoint home"><span class="brand-mark">○</span><span>stillpoint<small>ANTONIOS' LIFE OS</small></span></a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav id="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-page="today"><span>◷</span> Today</button>
+        <button class="nav-item" data-page="schedule"><span>▦</span> Schedule</button>
+        <button class="nav-item" data-page="workouts"><span>⌁</span> Training</button>
+        <button class="nav-item" data-page="projects"><span>⚒</span> Workshop</button>
+        <button class="nav-item" data-page="nutrition"><span>◌</span> Nutrition</button>
+        <button class="nav-item" data-page="languages"><span>文</span> Languages</button>
+        <button class="nav-item" data-page="habits"><span>✳</span> Habits & reset</button>
+        <button class="nav-item" data-page="tools"><span>⌘</span> Focus tools</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-state"><i></i><span>Private · stored on this device</span></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings & data</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">○</span> stillpoint</div>
+        <div class="date-label" id="date-label"></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="privacy-toggle" title="Hide personal modules" aria-label="Toggle privacy">◉</button>
+          <button class="icon-btn" id="install-button" title="Install app" aria-label="Install app" hidden>↓</button>
+          <span class="avatar">A</span>
+        </div>
+      </header>
+      <section id="content" class="content" aria-live="polite"></section>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button data-page="today" class="active"><span>◷</span>Today</button><button data-page="schedule"><span>▦</span>Plan</button>
+        <button data-page="workouts"><span>⌁</span>Train</button><button data-page="habits"><span>✳</span>Reset</button>
+        <button data-page="tools"><span>⌘</span>Focus</button><button data-action="mobile-more"><span>···</span>More</button>
+      </nav>
+      <div class="mobile-more-menu" id="mobile-more-menu" hidden aria-label="More sections">
+        <button data-page="projects">Workshop & projects</button><button data-page="nutrition">Nutrition</button>
+        <button data-page="languages">Languages</button><button data-page="settings">Settings & data</button>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor" class="modal"><form method="dialog" id="editor-form"><div id="editor-body"></div><div class="modal-actions"><button type="button" class="button subtle" data-close>Cancel</button><button class="button primary" id="save-editor">Save changes</button></div></form></dialog>
+  <dialog id="confirm-dialog" class="modal compact"><form method="dialog"><h3 id="confirm-title">Are you sure?</h3><p id="confirm-copy" class="muted"></p><div class="modal-actions"><button class="button subtle" value="cancel">Cancel</button><button class="button danger" id="confirm-action" value="ok">Delete</button></div></form></dialog>
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+  <div class="timer-dock" id="timer-dock" role="status" hidden><span id="timer-dock-label">Timer</span><strong id="timer-dock-time">00:00</strong><button data-action="timer-stop" aria-label="Stop timer">Stop</button></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <script src="app.js" defer></script>
+</body>
+</html>
